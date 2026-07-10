@@ -56,28 +56,34 @@ export const ServiceRequestForm = ({ vehicles, onSaved }) => {
 
   return (
     <form className="grid gap-4 rounded border border-slate-200 bg-white p-4" onSubmit={handleSubmit}>
-      <FormField label="Vehicle" htmlFor="vehicleId" error={errors.vehicleId}>
+      <FormField label="Vehicle" htmlFor="vehicleId" helperText="Choose the vehicle that needs service." error={errors.vehicleId}>
         <Dropdown
           id="vehicleId"
           value={values.vehicleId}
           options={vehicleOptions}
           onChange={(event) => updateValue('vehicleId', event.value)}
-          placeholder="Select vehicle"
+          placeholder={vehicles.length ? 'Select a registered vehicle' : 'Register a vehicle first'}
           className="w-full"
           disabled={!vehicles.length}
         />
       </FormField>
-      <FormField label="Description" htmlFor="description" error={errors.description}>
+      <FormField
+        label="Description"
+        htmlFor="description"
+        helperText="Briefly describe the issue or service needed so the mechanic has context."
+        error={errors.description}
+      >
         <InputTextarea
           id="description"
           value={values.description}
           onChange={(event) => updateValue('description', event.target.value)}
+          placeholder="Example: Oil change and brake inspection"
           className="w-full"
           rows={4}
           autoResize
         />
       </FormField>
-      <Button type="submit" label="Raise Service Request" icon="pi pi-send" loading={saving} disabled={!vehicles.length} />
+      <Button className="w-full justify-center py-3" type="submit" label="Raise Service Request" icon="pi pi-send" loading={saving} disabled={!vehicles.length} />
     </form>
   );
 };

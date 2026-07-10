@@ -26,12 +26,17 @@ export const AssignedRequestList = ({ requests, onChanged }) => {
     />
   );
 
+  const customerName = (request) => request.customer?.name ?? '-';
+  const make = (request) => request.vehicle?.make ?? '-';
+  const model = (request) => request.vehicle?.model ?? '-';
+
   return (
     <>
       <div className="hidden lg:block">
         <DataTable value={requests} dataKey="id" stripedRows tableStyle={{ minWidth: '70rem' }}>
-          <Column field="id" header="Request ID" />
-          <Column field="vehicleId" header="Vehicle ID" />
+          <Column header="Customer Name" body={customerName} />
+          <Column header="Make" body={make} />
+          <Column header="Model" body={model} />
           <Column field="description" header="Description" body={(row) => row.description ?? '-'} />
           <Column field="status" header="Status" body={(row) => <StatusBadge status={row.status} />} />
           <Column field="createdAt" header="Created Date" body={(row) => formatDate(row.createdAt)} />
@@ -45,13 +50,28 @@ export const AssignedRequestList = ({ requests, onChanged }) => {
             <article key={request.id} className="rounded border border-slate-200 bg-white p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate font-semibold text-slate-950">{request.id}</p>
-                  <p className="mt-1 text-sm text-slate-600">Vehicle: {request.vehicleId}</p>
+                  <p className="truncate font-semibold text-slate-950">{customerName(request)}</p>
+                  <p className="mt-1 text-sm text-slate-600">
+                    {make(request)} {model(request)}
+                  </p>
                 </div>
                 <StatusBadge status={request.status} />
               </div>
               <p className="mt-3 text-sm text-slate-700">{request.description ?? '-'}</p>
-              <p className="mt-3 text-xs text-slate-500">{formatDate(request.createdAt)}</p>
+              <dl className="mt-4 grid gap-2 text-sm">
+                <div className="flex justify-between gap-3">
+                  <dt className="text-slate-500">Make</dt>
+                  <dd className="text-right text-slate-800">{make(request)}</dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-slate-500">Model</dt>
+                  <dd className="text-right text-slate-800">{model(request)}</dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-slate-500">Created</dt>
+                  <dd className="text-right text-slate-800">{formatDate(request.createdAt)}</dd>
+                </div>
+              </dl>
               <div className="mt-4 grid gap-3">
                 <StatusUpdateControl request={request} onChanged={onChanged} />
                 <Button

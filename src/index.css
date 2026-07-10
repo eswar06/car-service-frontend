@@ -41,6 +41,26 @@ select {
   max-width: calc(100vw - 1.5rem);
 }
 
+.login-password,
+.login-password .p-password,
+.login-password .p-inputwrapper,
+.login-password .p-icon-field,
+.login-password .p-password-input,
+.login-password .p-inputtext,
+.login-password input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.login-submit-button .p-button-label {
+  flex: 0 0 auto;
+}
+
+.login-submit-button .p-button-icon-left {
+  margin-right: 0.5rem;
+}
+
 .app-focus:focus-visible,
 .p-button:focus-visible,
 .p-inputtext:focus-visible,

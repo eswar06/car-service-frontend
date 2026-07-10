@@ -95,27 +95,32 @@ export const LoginPage = () => {
             <p className="mt-1 text-sm text-slate-600">Use your customer or mechanic account.</p>
           </div>
 
-          <div className="space-y-4">
-            <FormField label="Email" htmlFor="email" error={errors.email}>
+          <div className="space-y-4 mb-6">
+            <FormField label="Email" htmlFor="email" helperText="Enter the email address provided for your account." error={errors.email}>
               <InputText
                 id="email"
                 className="w-full"
                 type="email"
+                placeholder="Enter your email"
                 value={values.email}
                 onChange={(event) => updateValue('email', event.target.value)}
                 autoComplete="email"
               />
             </FormField>
 
-            <FormField label="Password" htmlFor="password" error={errors.password}>
+            <FormField label="Password" htmlFor="password" helperText="Use the password assigned to your customer or mechanic login." error={errors.password}>
               <Password
                 id="password"
                 value={values.password}
                 onChange={(event) => updateValue('password', event.target.value)}
                 feedback={false}
                 toggleMask
-                className="w-full"
-                inputClassName="w-full"
+                placeholder="Enter your password"
+                className="login-password block w-full"
+                inputClassName="w-full py-3"
+                style={{ width: '100%' }}
+                inputStyle={{ width: '100%' }}
+                panelClassName="hidden"
                 autoComplete="current-password"
               />
             </FormField>
@@ -123,7 +128,7 @@ export const LoginPage = () => {
 
           {serverError ? <p className="mt-4 rounded bg-red-50 p-3 text-sm text-red-700">{serverError}</p> : null}
 
-          <Button className="mt-6 w-full" type="submit" label="Sign in" icon="pi pi-sign-in" loading={submitting} />
+          <Button className="login-submit-button mt-12 w-full justify-center py-3" type="submit" label="Sign in" icon="pi pi-sign-in" loading={submitting} />
         </form>
       </section>
     </main>

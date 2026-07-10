@@ -26,17 +26,23 @@ export const RepairNotesDialog = ({ serviceRequestId, onHide }) => {
       {notes.loading ? <LoadingState label="Loading notes" /> : null}
       {notes.error ? <ErrorState message={getApiErrorMessage(notes.error)} onRetry={notes.refetch} /> : null}
       {!notes.loading && !notes.error && !notes.data.length ? (
-        <EmptyState title="No notes yet" message="Repair notes will appear here when the mechanic adds them." />
+        <div>
+          <h3 className="mb-3 text-base font-semibold text-slate-950">Previous Notes</h3>
+          <EmptyState title="No notes yet" message="Repair notes will appear here when the mechanic adds updates for this request." />
+        </div>
       ) : null}
       {!notes.loading && !notes.error && notes.data.length ? (
-        <div className="space-y-3">
-          {notes.data.map((note) => (
-            <article key={note.id} className="rounded border border-slate-200 p-3">
-              <p className="text-sm text-slate-800">{note.note}</p>
-              {note.createdAt ? <p className="mt-2 text-xs text-slate-500">{formatDate(note.createdAt)}</p> : null}
-            </article>
-          ))}
-        </div>
+        <section>
+          <h3 className="mb-3 text-base font-semibold text-slate-950">Previous Notes</h3>
+          <div className="space-y-3">
+            {notes.data.map((note) => (
+              <article key={note.id} className="rounded border border-slate-200 p-3">
+                <p className="text-sm text-slate-800">{note.note}</p>
+                {note.createdAt ? <p className="mt-2 text-xs text-slate-500">{formatDate(note.createdAt)}</p> : null}
+              </article>
+            ))}
+          </div>
+        </section>
       ) : null}
     </Dialog>
   );

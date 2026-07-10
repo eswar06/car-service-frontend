@@ -25,13 +25,17 @@ export const ServiceRequestList = ({ requests }) => {
     />
   );
 
+  const registrationNumber = (request) => request.vehicle?.registrationNumber ?? '-';
+  const make = (request) => request.vehicle?.make ?? '-';
+  const model = (request) => request.vehicle?.model ?? '-';
+
   return (
     <>
       <div className="hidden lg:block">
         <DataTable value={requests} dataKey="id" stripedRows tableStyle={{ minWidth: '60rem' }}>
-          <Column field="id" header="Request ID" />
-          <Column field="vehicleId" header="Vehicle ID" />
-          <Column field="mechanicId" header="Mechanic ID" body={(row) => row.mechanicId ?? '-'} />
+          <Column header="Make" body={make} />
+          <Column header="Model" body={model} />
+          <Column header="Registration Number" body={registrationNumber} />
           <Column field="status" header="Status" body={(row) => <StatusBadge status={row.status} />} />
           <Column field="createdAt" header="Created Date" body={(row) => formatDate(row.createdAt)} />
           <Column header="Repair Notes" body={notesButton} />
@@ -43,15 +47,23 @@ export const ServiceRequestList = ({ requests }) => {
             <article key={request.id} className="rounded border border-slate-200 bg-white p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate font-semibold text-slate-950">{request.id}</p>
-                  <p className="mt-1 text-sm text-slate-600">Vehicle: {request.vehicleId}</p>
+                  <p className="truncate font-semibold text-slate-950">
+                    {make(request)} {model(request)}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Reg No: {registrationNumber(request)}
+                  </p>
                 </div>
                 <StatusBadge status={request.status} />
               </div>
               <dl className="mt-4 grid gap-2 text-sm">
                 <div className="flex justify-between gap-3">
-                  <dt className="text-slate-500">Mechanic</dt>
-                  <dd className="text-right text-slate-800">{request.mechanicId ?? '-'}</dd>
+                  <dt className="text-slate-500">Make</dt>
+                  <dd className="text-right text-slate-800">{make(request)}</dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-slate-500">Model</dt>
+                  <dd className="text-right text-slate-800">{model(request)}</dd>
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt className="text-slate-500">Created</dt>

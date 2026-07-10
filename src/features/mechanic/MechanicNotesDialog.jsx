@@ -58,8 +58,13 @@ export const MechanicNotesDialog = ({ serviceRequestId, onHide }) => {
       className="w-full sm:w-[42rem]"
       draggable={false}
     >
-      <form className="mb-5 grid gap-3 rounded border border-slate-200 p-3" onSubmit={handleSubmit}>
-        <FormField label="Add Repair Note" htmlFor="note" error={error}>
+      <form className="mb-5 grid gap-3 rounded border border-slate-200 bg-slate-50 p-3" onSubmit={handleSubmit}>
+        <FormField
+          label="Add Repair Note"
+          htmlFor="note"
+          helperText="This note will be visible to the customer as a progress update."
+          error={error}
+        >
           <InputTextarea
             id="note"
             value={note}
@@ -68,27 +73,34 @@ export const MechanicNotesDialog = ({ serviceRequestId, onHide }) => {
               setError('');
             }}
             className="w-full"
+            placeholder="You can add the repair notes here for the customer to see the progress."
             rows={3}
             autoResize
           />
         </FormField>
-        <Button type="submit" label="Add Note" icon="pi pi-plus" loading={saving} />
+        <Button className="w-full justify-center py-3 sm:w-auto" type="submit" label="Add Note" icon="pi pi-plus" loading={saving} />
       </form>
 
       {notes.loading ? <LoadingState label="Loading notes" /> : null}
       {notes.error ? <ErrorState message={getApiErrorMessage(notes.error)} onRetry={notes.refetch} /> : null}
       {!notes.loading && !notes.error && !notes.data.length ? (
-        <EmptyState title="No notes yet" message="Add a repair note to document progress." />
+        <div>
+          <h3 className="mb-3 text-base font-semibold text-slate-950">Previous Notes</h3>
+          <EmptyState title="No notes yet" message="Add a repair note to document progress for this service request." />
+        </div>
       ) : null}
       {!notes.loading && !notes.error && notes.data.length ? (
-        <div className="space-y-3">
-          {notes.data.map((repairNote) => (
-            <article key={repairNote.id} className="rounded border border-slate-200 p-3">
-              <p className="text-sm text-slate-800">{repairNote.note}</p>
-              {repairNote.createdAt ? <p className="mt-2 text-xs text-slate-500">{formatDate(repairNote.createdAt)}</p> : null}
-            </article>
-          ))}
-        </div>
+        <section>
+          <h3 className="mb-3 text-base font-semibold text-slate-950">Previous Notes</h3>
+          <div className="space-y-3">
+            {notes.data.map((repairNote) => (
+              <article key={repairNote.id} className="rounded border border-slate-200 p-3">
+                <p className="text-sm text-slate-800">{repairNote.note}</p>
+                {repairNote.createdAt ? <p className="mt-2 text-xs text-slate-500">{formatDate(repairNote.createdAt)}</p> : null}
+              </article>
+            ))}
+          </div>
+        </section>
       ) : null}
     </Dialog>
   );
